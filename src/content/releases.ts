@@ -3,13 +3,70 @@ export type Release = {
   date: string;
   title: string;
   summary: string;
-  visual?: "filters" | "privacy" | "activity" | "updates" | "speakers" | "webhook" | "export" | "two-factor" | "date" | "audio" | "copilot" | "custom" | "system-audio";
+  visual?: "filters" | "privacy" | "activity" | "updates" | "speakers" | "webhook" | "export" | "two-factor" | "date" | "audio" | "copilot" | "custom" | "system-audio" | "clean";
   paragraphs: string[];
   highlights: string[];
   issues: { title: string; reference: string; status: "Open" | "Closed"; url: string }[];
 };
 
 export const releases: Release[] = [
+  {
+    version: "0.83.0",
+    date: "2026-11-27",
+    title: "A tidier Transcript tab",
+    summary: "The top of the Transcript tab now fits on one line, and the transcript lines up with the rest of the panel.",
+    paragraphs: [
+      "The language and speaker count at the top of the Transcript tab now show as two small icons with a short code and a number, and the Clean | Verbatim switch is smaller. Together they fit on one line, even with the panel dragged narrow, where they used to wrap onto a line of their own. Hover over them for the full language name and speaker count.",
+      "The transcript text now starts at the same edge as everything above it, in both Clean and Verbatim. The highlight when you hover a paragraph reaches into the margin instead of pushing the text in.",
+    ],
+    highlights: [
+      "Language and speaker count as icons at the top of the Transcript tab.",
+      "A smaller Clean | Verbatim switch that fits on the same line.",
+      "Transcript text lines up with the rest of the panel.",
+    ],
+    issues: [
+      { title: "feature request: Transcript cleaning", reference: "#217", status: "Closed", url: "https://github.com/michaelwilhelmsen/humla/issues/217" },
+    ],
+  },
+  {
+    version: "0.82.0",
+    date: "2026-11-26",
+    title: "Clean transcripts",
+    summary: "The Transcript tab now has a clean read of every meeting, without the ums, repeats and false starts, and you can edit it like a document.",
+    visual: "clean",
+    paragraphs: [
+      "Speech doesn't read well. People start a sentence twice, trail off and fill the pauses with ums. After a recording, Humla now writes a clean read of the transcript: what was said, tidied the way you'd write it down. Names from your vocabulary come back spelled the way you spell them, and numbers come back as numbers. If a rewrite would change what someone said, say by dropping a \"not\" or a figure, Humla keeps the words as they were said.",
+      "Clean is a text you can work with. Click a paragraph to fix a word or give it to the right speaker. The summary and exports use the clean version, and Humla never cleans over a paragraph you've edited without asking. Verbatim still has every word as it was said, with playback, and it's what chat and your integrations read.",
+      "Before cleaning, Humla also checks where the speaker changes and moves words that landed on the wrong person. The Transcript tab is calmer too: language and speaker count sit in one place at the top, speakers are renamed or merged with a click on their name, and the player has moved under Verbatim, with speed and skip buttons. Cleaning uses your summary provider. You can pick its model, or turn Clean off, in Settings → Transcription.",
+    ],
+    highlights: [
+      "A clean read of every transcript, next to Verbatim.",
+      "Edit a paragraph or give it to another speaker with a click.",
+      "The summary and exports use the clean version.",
+      "Words cut off at a speaker change move to whoever said them.",
+      "A calmer Transcript tab, with the player under Verbatim.",
+    ],
+    issues: [
+      { title: "feature request: Transcript cleaning", reference: "#217", status: "Closed", url: "https://github.com/michaelwilhelmsen/humla/issues/217" },
+    ],
+  },
+  {
+    version: "0.81.1",
+    date: "2026-11-24",
+    title: "Bugfix: system audio sample rate",
+    summary: "With a headset or AirPods, Humla 0.81.0 could record the other side of a call sped up, so their words came out as nonsense. This fixes it.",
+    paragraphs: [
+      "Humla 0.81.0 reads the other side of a call straight from your Mac's audio. When your headphones ran at a different rate than Humla expected, which AirPods and most Bluetooth headsets do during a call, their voices were recorded two or three times too fast. The transcript then showed sounds instead of words, while your own side came through fine.",
+      "Humla now records at the rate your headphones actually use, and keeps up when they switch rate in the middle of a call. Recordings made with 0.81.0 can't be repaired, because the sound itself was recorded too fast.",
+    ],
+    highlights: [
+      "The other side of a call is recorded at the right speed with AirPods and Bluetooth headsets.",
+      "Humla keeps up when your headphones switch into call mode mid-meeting.",
+    ],
+    issues: [
+      { title: "Capture system audio with a Core Audio process tap instead of ScreenCaptureKit (macOS 14.2+), so Humla no longer needs Screen Recording", reference: "#220", status: "Closed", url: "https://github.com/michaelwilhelmsen/humla/issues/220" },
+    ],
+  },
   {
     version: "0.81.0",
     date: "2026-11-19",
